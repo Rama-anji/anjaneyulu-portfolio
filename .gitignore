@@ -1,0 +1,10 @@
+portfolio-frontend/node_modules/
+portfolio-frontend/dist/
+
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+
+.env
+.DS_Store
+Thumbs.db

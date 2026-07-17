@@ -38,7 +38,7 @@ useEffect(() => {
 
   const WS_URL =
     import.meta.env.VITE_WS_URL ||
-    "wss://portfolio-backend-9ne1.onrender.com/ws/chat";
+    "wss://anjaneyulu-portfolio-backend.onrender.com/ws/chat";
 
   const ws = new WebSocket(WS_URL);
   socketRef.current = ws;

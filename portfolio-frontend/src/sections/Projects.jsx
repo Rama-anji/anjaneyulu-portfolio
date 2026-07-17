@@ -6,7 +6,7 @@ import Reveal from "../components/common/Reveal";
 
 export default function Projects() {
   const ITEMS_PER_LOAD = 3;
-  const [visibleCount, setVisibleCount] = useState(3);
+  const [visibleCount, setVisibleCount] = useState(6);
 
   const loadMore = () => {
     setVisibleCount((prev) => prev + ITEMS_PER_LOAD);

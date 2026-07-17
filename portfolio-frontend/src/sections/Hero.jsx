@@ -1,114 +1,118 @@
-import Button from "../components/ui/Button";
+import { useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import Container from "../components/ui/Container";
 import Reveal from "../components/common/Reveal";
-import TypeText from "../components/common/TypeText";
-import heroImage from "../assets/images/anjaneyulu-hero.png";
+import bannerVideo from "../assets/anjaneyulu-banner-video.mp4";
 
 export default function Hero() {
+  const videoRef = useRef(null);
+  const [muted, setMuted] = useState(true);
+
+  // Turn sound on as early as the browser allows: try immediately, and
+  // otherwise unmute on the first user interaction (scroll/click/tap/key).
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    const enableSound = () => {
+      v.muted = false;
+      v.play().then(() => setMuted(false)).catch(() => {});
+    };
+
+    // Attempt right away (succeeds on sites the browser already trusts)
+    enableSound();
+
+    const events = ["pointerdown", "touchstart", "keydown", "scroll", "wheel"];
+    const onFirst = () => {
+      enableSound();
+      events.forEach((e) => window.removeEventListener(e, onFirst));
+    };
+    events.forEach((e) =>
+      window.addEventListener(e, onFirst, { once: true, passive: true })
+    );
+
+    return () => events.forEach((e) => window.removeEventListener(e, onFirst));
+  }, []);
+
+  const toggleSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (!v.muted) v.play().catch(() => {});
+  };
+
   return (
     <section
       id="home"
-      className="relative overflow-x-hidden bg-gradient-to-br from-brand-100 via-brand-200 to-brand-300"
+      className="relative h-[92vh] min-h-[560px] w-full overflow-hidden bg-black"
     >
-      {/* BACKGROUND DECOR (SAFE) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 -left-32 w-[420px] h-[420px] bg-brand-200/25 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-[360px] h-[360px] bg-brand-300/20 rounded-full blur-3xl" />
-      </div>
+      {/* BLURRED BACKDROP (fills space, no black bars) */}
+      <video
+        src={bannerVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-[0.45]"
+      />
 
+      {/* FULL VIDEO — UNCROPPED */}
+      <video
+        ref={videoRef}
+        src={bannerVideo}
+        autoPlay
+        loop
+        muted
+        playsInline
+        aria-label="Anjaneyulu Ravi showreel"
+        className="absolute inset-0 h-full w-full object-contain"
+      />
+
+      {/* CINEMATIC SCRIMS (legibility, no borders) */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/80" />
+
+      {/* MINIMAL CONTENT */}
       <Container>
-        {/*
-          Layout rules:
-          - Mobile & Tablet: centered stack
-          - Desktop: 2 columns
-        */}
-<div
-  className="
-    flex flex-col-reverse items-center text-center
-    lg:grid lg:grid-cols-2 lg:items-center lg:text-left
-    gap-16
-
-    pt-28 pb-20          /* 📱 mobile top padding */
-    md:pt-20 md:pb-20    /* 📱📲 tablet */
-    lg:py-0              /* 💻 desktop unchanged */
-
-    md:min-h-[80vh] md:justify-center
-    lg:min-h-[80vh]
-  "
->
-
-          {/* LEFT CONTENT */}
-          <div className="flex flex-col items-center lg:items-start">
-            <Reveal>
-              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-                Hi, I’m{" "}
-                <span className="text-brand-500">Anjaneyulu</span>
-                <br />
-
-                {/* FIXED TYPING LINE — NO SHIFT ON ANY SCREEN */}
-                <span
-                  className="
-                    block text-slate-800
-
-                    /* LOCK HEIGHT & WIDTH (ALL DEVICES) */
-                    h-[1.4em]
-                    min-w-[260px]
-                    sm:min-w-[300px]
-                    md:min-w-[340px]
-
-                    overflow-hidden
-                    whitespace-nowrap
-
-                    /* LEFT ALIGN ALWAYS */
-                    text-left
-                    self-start
-                  "
-                >
-                  <TypeText text="Full Stack Developer" />
-                </span>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-             <p className="mt-2 max-w-2xl text-lg text-slate-700 leading-relaxed">
-            I specialize in building modern, scalable, and SEO-optimized web applications across both frontend and backend. My experience includes AI integrations, performance optimization, and secure system design, and I’m actively expanding into machine learning.
+        <div className="relative z-10 flex h-[92vh] min-h-[560px] flex-col justify-end pb-24 sm:pb-28">
+          <Reveal>
+            <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-brand-300 sm:text-sm">
+              Full&nbsp;Stack&nbsp;Developer &nbsp;·&nbsp; AI&nbsp;Enthusiast
             </p>
+          </Reveal>
 
-            </Reveal>
-
-            <Reveal delay={0.25}>
-              <div className="mt-10 flex flex-wrap justify-center lg:justify-start gap-4">
-                <Button href="#projects">View Projects</Button>
-
-                {/* SECOND BUTTON – BLACK TEXT */}
-               <Button href="#contact" className="text-blue-600 border border-blue-300 hover:bg-blue-50">
-                  Contact Me
-               </Button>
-
-              </div>
-            </Reveal>
-          </div>
-
-          {/* RIGHT IMAGE */}
-          <Reveal delay={0.2}>
-            <div className="flex justify-center lg:justify-end">
-<img
-  src={heroImage}
-  alt="Anjaneyulu Full Stack Developer"
-  className="
-    w-full
-    max-w-sm md:max-w-md lg:max-w-md
-    max-h-[420px]
-    object-contain
-
-    mix-blend-multiply
-  "
-/>
-
-            </div>
+          <Reveal delay={0.12}>
+            <h1 className="max-w-4xl text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-7xl xl:text-8xl">
+              Anjaneyulu{" "}
+              <span className="bg-gradient-to-r from-brand-300 via-white to-brand-200 bg-clip-text text-transparent">
+                Ravi
+              </span>
+            </h1>
           </Reveal>
         </div>
       </Container>
+
+      {/* SOUND TOGGLE */}
+      <button
+        onClick={toggleSound}
+        aria-label={muted ? "Unmute video" : "Mute video"}
+        className="group absolute bottom-7 right-7 z-20 flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-medium text-white/90 backdrop-blur-md transition hover:bg-white/20"
+      >
+        {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        <span className="hidden sm:inline">{muted ? "Tap for sound" : "Sound on"}</span>
+      </button>
+
+      {/* SCROLL CUE */}
+      <a
+        href="#about"
+        aria-label="Scroll down"
+        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-white/70 transition hover:text-white"
+      >
+        <span className="flex h-9 w-6 items-start justify-center rounded-full border border-white/40 p-1.5">
+          <span className="h-2 w-1 animate-bounce rounded-full bg-white/80" />
+        </span>
+      </a>
     </section>
   );
 }

@@ -36,7 +36,11 @@ export default function FloatingActions() {
 useEffect(() => {
   if (!showChat || socketRef.current) return;
 
-  const ws = new WebSocket("wss://portfolio-backend-9ne1.onrender.com/ws/chat");
+  const WS_URL =
+    import.meta.env.VITE_WS_URL ||
+    "wss://portfolio-backend-9ne1.onrender.com/ws/chat";
+
+  const ws = new WebSocket(WS_URL);
   socketRef.current = ws;
 
   ws.onopen = () => {

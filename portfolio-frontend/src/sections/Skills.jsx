@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { skills } from "../data/skills";
 import Container from "../components/ui/Container";
 import SectionHeader from "../components/ui/SectionHeader";
@@ -80,9 +81,12 @@ export default function Skills() {
                 {/* PROGRESS (ALWAYS VISIBLE) */}
                 <div className="mt-auto pt-3">
                   <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-indigo-500 rounded-full transition-all"
-                      style={{ width: `${skill.level}%` }}
+                    <motion.div
+                      className="h-full bg-indigo-500 rounded-full"
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.level}%` }}
+                      viewport={{ once: true, amount: 0.6 }}
+                      transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
                       aria-label={`${skill.level}% proficiency in ${skill.name}`}
                     />
                   </div>

@@ -1,11 +1,24 @@
+import papeer from "../assets/images/papeer.png";
 import byn from "../assets/images/byn-project.png";
+import parinama from "../assets/images/parinama.png";
+import akdream from "../assets/images/akdream.png";
 import liftProject from "../assets/images/lift-project.png";
 import portfolio from "../assets/images/anji-portfolio.png";
-import vkDigital from "../assets/images/vkd-digi.png";
+// import vkDigital from "../assets/images/vkd-digi.png"; // hidden project
 import careers from "../assets/images/careers-bsit.png";
 import Bakery from "../assets/images/bakery-website.png";
 
 export const projects = [
+  {
+    title: "PAPEER — Local Commerce Platform",
+    description:
+      "A platform connecting local shops by giving every store a free website and a unique QR scanner — customers simply scan a shop's code to browse and place orders instantly. Built to support all categories including grocery, supermarket, and restaurants, with more on the way.",
+    image: papeer,
+    tech: ["Next.js", "Node.js", "Tailwind CSS", "PostgreSQL", "Prisma"],
+    live: "https://www.papeer.in/",
+    type: "Platform",
+  },
+
   {
     title: "BYN Global Website",
     description:
@@ -14,6 +27,26 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "SEO Optimization"],
     live: "https://bynglobal.org/",
     type: "Web",
+  },
+
+  {
+    title: "Parinama Ayurveda",
+    description:
+      "An Ayurvedic wellness e-commerce site for Parinama Ayurveda showcasing herbal products with certifications, a product catalog, and an engaging, mobile-first storefront designed to build trust and drive sales.",
+    image: parinama,
+    tech: ["React", "Tailwind CSS", "E-Commerce"],
+    live: "https://parinamaayurveda.com/",
+    type: "E-Commerce",
+  },
+
+  {
+    title: "AK Dream Vista",
+    description:
+      "A real-estate marketplace connecting buyers and sellers directly, with property search by ID, status, and type, plus listings for buying, selling, construction, and elevator services in a clean, responsive UI.",
+    image: akdream,
+    tech: ["React", "Node.js", "Tailwind CSS"],
+    live: "https://akdreamvista.com/",
+    type: "Real Estate",
   },
 
   {
@@ -26,15 +59,16 @@ export const projects = [
     type: "Web",
   },
 
-  {
-    title: "VK Digital Solutions Website",
-    description:
-      "A corporate website for a digital services company featuring service listings, contact management, and a responsive UI designed to convert visitors into leads.",
-    image: vkDigital,
-    tech: ["React", "Node.js", "MongoDB"],
-    live: "https://vkdigisolutions.com/",
-    type: "Web",
-  },
+  // Hidden (kept for later) — VK Digital Solutions Website
+  // {
+  //   title: "VK Digital Solutions Website",
+  //   description:
+  //     "A corporate website for a digital services company featuring service listings, contact management, and a responsive UI designed to convert visitors into leads.",
+  //   image: vkDigital,
+  //   tech: ["React", "Node.js", "MongoDB"],
+  //   live: "https://vkdigisolutions.com/",
+  //   type: "Web",
+  // },
 
   {
     title: "Careers Management System",

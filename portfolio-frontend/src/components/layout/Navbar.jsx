@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import Button from "../ui/Button";
-import logo from "../../assets/icons/AR-Tech-logo.png";
+import logo from "../../assets/icons/anjaneyulu-logo.svg";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -13,17 +13,11 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         
-<a href="#home" className="flex items-center overflow-visible">
+<a href="#home" className="flex items-center">
   <img
     src={logo}
-    alt="AR Tech Logo"
-    className="
-      h-12 md:h-14 lg:h-16
-      w-auto
-      object-contain
-      scale-150 lg:scale-175
-      origin-left
-    "
+    alt="Anjaneyulu Ravi"
+    className="h-9 md:h-10 lg:h-11 w-auto object-contain"
   />
 </a>
 

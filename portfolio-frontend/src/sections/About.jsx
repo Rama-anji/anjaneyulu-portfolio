@@ -20,7 +20,7 @@ export default function About() {
         />
 
         {/* INTRO GRID */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-stretch">
           
           {/* LEFT CONTENT */}
           <Reveal>
@@ -61,7 +61,7 @@ export default function About() {
 
           {/* RIGHT STATS / VALUE CARDS */}
           <Reveal delay={0.15}>
-            <div className="grid grid-cols-2 gap-6 h-full">
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 h-full">
               {[
                 ["3+", "Years of Production Experience"],
                 ["20+", "Projects Delivered"],
@@ -79,7 +79,7 @@ export default function About() {
                 >
                   <div
                     className="
-                      h-full rounded-2xl bg-white p-6
+                      h-full rounded-2xl bg-white p-4 sm:p-6
                       shadow-sm
                       transition-all duration-300
                       hover:shadow-xl
@@ -87,10 +87,10 @@ export default function About() {
                       hover:ring-2 hover:ring-indigo-300/40
                     "
                   >
-                    <p className="text-4xl font-extrabold text-indigo-600">
+                    <p className="text-3xl sm:text-4xl font-extrabold text-indigo-600">
                       {value}
                     </p>
-                    <p className="mt-2 text-sm font-medium text-slate-600">
+                    <p className="mt-2 text-xs sm:text-sm font-medium text-slate-600 break-words">
                       {label}
                     </p>
                   </div>
@@ -120,9 +120,9 @@ export default function About() {
     <div className="relative mt-20">
 
       {/* CONNECTING LINE (DESKTOP ONLY) */}
-      <div className="hidden md:block absolute top-12 left-0 right-0 h-[6px] bg-indigo-300/50 rounded-full" />
+      <div className="hidden lg:block absolute top-12 left-0 right-0 h-[6px] bg-indigo-300/50 rounded-full" />
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-16 relative z-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 lg:gap-16 relative z-10">
         {[
           {
             title: "Discovery & Strategy",

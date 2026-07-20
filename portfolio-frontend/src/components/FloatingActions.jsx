@@ -134,7 +134,7 @@ const sendMessage = () => {
 
       {/* CHAT WINDOW */}
       {showChat && (
-        <div className="fixed bottom-24 right-6 w-80 h-[420px] bg-white rounded-2xl shadow-2xl border z-50 flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-4 sm:right-6 w-[calc(100vw-2rem)] max-w-sm sm:w-80 h-[70vh] max-h-[420px] bg-white rounded-2xl shadow-2xl border z-50 flex flex-col overflow-hidden">
 
           {/* HEADER WITH ICON */}
           <div className="flex items-center justify-between px-4 py-3 bg-indigo-600 text-white">

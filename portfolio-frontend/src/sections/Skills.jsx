@@ -46,24 +46,24 @@ export default function Skills() {
         </div>
 
         {/* SKILLS GRID */}
-        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+        <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-6">
           {filteredSkills.map((skill, index) => (
             <Reveal key={skill.name} delay={index * 0.04}>
               <article
                 className="
-                  bg-white border border-gray-200 rounded-xl p-5
+                  bg-white border border-gray-200 rounded-xl p-4 sm:p-5
                   hover:shadow-lg transition
                   flex flex-col
-                  h-[170px] md:h-[170px] lg:h-[160px]
+                  h-[180px] sm:h-[170px] md:h-[170px] lg:h-[160px]
                 "
               >
                 {/* HEADER */}
-                <header className="flex items-center gap-3">
+                <header className="flex items-center gap-2.5 sm:gap-3">
                   <skill.icon
-                    className="text-3xl text-indigo-600 shrink-0"
+                    className="text-2xl sm:text-3xl text-indigo-600 shrink-0"
                     aria-hidden="true"
                   />
-                  <h4 className="font-semibold text-slate-800 text-sm sm:text-base">
+                  <h4 className="font-semibold text-slate-800 text-sm sm:text-base leading-tight break-words min-w-0">
                     {skill.name}
                   </h4>
                 </header>

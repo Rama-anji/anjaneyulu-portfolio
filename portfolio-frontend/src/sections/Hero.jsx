@@ -77,7 +77,7 @@ export default function Hero() {
       <Container>
         <div className="relative z-10 flex h-[92vh] min-h-[560px] flex-col justify-end pb-24 sm:pb-28">
           <Reveal>
-            <p className="mb-5 text-[0.7rem] font-semibold uppercase tracking-[0.35em] text-brand-300 sm:text-sm">
+            <p className="mb-5 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-brand-300 sm:text-sm sm:tracking-[0.35em]">
               Full&nbsp;Stack&nbsp;Developer &nbsp;·&nbsp; AI&nbsp;Enthusiast
             </p>
           </Reveal>

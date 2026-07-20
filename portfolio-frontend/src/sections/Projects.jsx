@@ -40,11 +40,11 @@ export default function Projects() {
 ">
   <article
     className="
-      relative
-      h-[420px]          /* mobile */
-      sm:h-[380px]       /* small tablets */
-      md:h-[420px]       /*  tablets */
-      lg:h-[400px]       /* desktop */
+      relative flex flex-col overflow-hidden
+      h-auto              /* mobile: fit content, no clipping */
+      sm:h-[420px]        /* small tablets */
+      md:h-[440px]        /* tablets */
+      lg:h-[400px]        /* desktop */
 
       rounded-2xl
       bg-white
@@ -56,7 +56,7 @@ export default function Projects() {
   >
 
 {/* IMAGE */}
-<div className="relative h-40 bg-slate-50 rounded-t-2xl p-2 flex items-center justify-center">
+<div className="relative h-40 shrink-0 bg-slate-50 rounded-t-2xl p-2 flex items-center justify-center">
   <img
     src={project.image}
     alt={project.title}
@@ -89,7 +89,7 @@ export default function Projects() {
 
 
                   {/* CONTENT */}
-                  <div className="flex flex-col h-[280px] p-6">
+                  <div className="flex flex-1 flex-col p-6">
                     {/* TOP CONTENT */}
                     <div>
                       <h3 className="text-lg font-semibold text-slate-900">
@@ -120,7 +120,7 @@ export default function Projects() {
                     </div>
 
                     {/* CTA (BOTTOM FIXED) */}
-<div className="mt-4 border-slate-100">
+<div className="mt-4 sm:mt-auto sm:pt-4 border-slate-100">
   <a
     href={project.live}
     target="_blank"

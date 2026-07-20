@@ -61,11 +61,11 @@ export default function Contact() {
           subtitle="Let’s collaborate and build something impactful together"
         />
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-stretch">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-stretch">
           
           {/* LEFT INFO */}
           <Reveal>
-            <div className="relative h-full rounded-3xl bg-white border border-slate-200 p-10 shadow-sm flex flex-col justify-between">
+            <div className="relative h-full rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 md:p-10 shadow-sm flex flex-col justify-between">
               
               {/* TOP */}
               <div>
@@ -82,29 +82,29 @@ export default function Contact() {
 
               {/* CONTACT BLOCKS */}
               <div className="mt-2 space-y-5">
-                <div className="flex items-center gap-4 rounded-xl border border-slate-300 p-2">
-                  <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                <div className="flex items-center gap-3 sm:gap-4 rounded-xl border border-slate-300 p-2">
+                  <div className="shrink-0 p-2 rounded-lg bg-indigo-50 text-indigo-600">
                     <Mail size={20} />
                   </div>
-                  <span className="text-slate-700 font-medium">
+                  <span className="min-w-0 break-all text-sm sm:text-base text-slate-700 font-medium">
                     anjaneyuluravi64@gmail.com
                   </span>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-xl border border-slate-300 p-2">
-                  <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                <div className="flex items-center gap-3 sm:gap-4 rounded-xl border border-slate-300 p-2">
+                  <div className="shrink-0 p-2 rounded-lg bg-indigo-50 text-indigo-600">
                     <Phone size={20} />
                   </div>
-                  <span className="text-slate-700 font-medium">
+                  <span className="min-w-0 break-words text-sm sm:text-base text-slate-700 font-medium">
                     +91 63019 32501
                   </span>
                 </div>
 
-                <div className="flex items-center gap-4 rounded-xl border border-slate-300 p-2">
-                  <div className="p-2 rounded-lg bg-indigo-50 text-indigo-600">
+                <div className="flex items-center gap-3 sm:gap-4 rounded-xl border border-slate-300 p-2">
+                  <div className="shrink-0 p-2 rounded-lg bg-indigo-50 text-indigo-600">
                     <MapPin size={20} />
                   </div>
-                  <span className="text-slate-700 font-medium">
+                  <span className="min-w-0 break-words text-sm sm:text-base text-slate-700 font-medium">
                     India
                   </span>
                 </div>
@@ -116,7 +116,7 @@ export default function Contact() {
           <Reveal>
             <form
               onSubmit={handleSubmit}
-              className="h-full rounded-3xl bg-white border border-slate-200 p-10 shadow-sm flex flex-col justify-between"
+              className="h-full rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 md:p-10 shadow-sm flex flex-col justify-between"
             >
               <div className="space-y-5">
                 <input

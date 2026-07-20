@@ -49,8 +49,8 @@ export default function Footer() {
           {/* CONTACT INFO */}
           <div>
             <h4 className="text-lg font-semibold text-white mb-3">Contact</h4>
-            <ul className="space-y-2 text-sm">
-              <li>Email: <a href="mailto:anjaneyuluravi@gmail.com" className="hover:text-indigo-400">anjaneyuluravi@gmail.com</a></li>
+            <ul className="space-y-2 text-sm break-words">
+              <li>Email: <a href="mailto:anjaneyuluravi@gmail.com" className="hover:text-indigo-400 break-all">anjaneyuluravi@gmail.com</a></li>
               <li>Phone: <a href="tel:+916301932501" className="hover:text-indigo-400">+91 63019 32501</a></li>
               <li>Location: India</li>
             </ul>

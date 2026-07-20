@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUp, X, Send } from "lucide-react";
 import chatBotIcon from "../assets/icons/ai-chat.png";
+
+const MAX_RECONNECT = 20; // ~1 min of retries to cover Render cold starts
+const RECONNECT_DELAY = 3000; // 3s between attempts
 
 export default function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
@@ -13,9 +16,14 @@ export default function FloatingActions() {
   ]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [connStatus, setConnStatus] = useState("connecting"); // connecting | open | error
 
   const socketRef = useRef(null);
   const chatScrollRef = useRef(null);
+  const reconnectAttemptsRef = useRef(0);
+  const reconnectTimerRef = useRef(null);
+  const manualCloseRef = useRef(false);
+  const pendingRef = useRef([]);
 
   /* Page scroll button */
   useEffect(() => {
@@ -32,64 +40,103 @@ export default function FloatingActions() {
     }
   }, [messages, typing]);
 
-  /* WebSocket */
-useEffect(() => {
-  if (!showChat || socketRef.current) return;
+  /* WebSocket with auto-reconnect (handles Render free-tier cold starts) */
+  const connect = useCallback(() => {
+    if (socketRef.current) return;
 
-  const WS_URL =
-    import.meta.env.VITE_WS_URL ||
-    "wss://anjaneyulu-portfolio-backend.onrender.com/ws/chat";
+    const WS_URL =
+      import.meta.env.VITE_WS_URL ||
+      "wss://anjaneyulu-portfolio-backend.onrender.com/ws/chat";
 
-  const ws = new WebSocket(WS_URL);
-  socketRef.current = ws;
+    setConnStatus("connecting");
 
-  ws.onopen = () => {
-    console.log("✅ WebSocket connected");
-  };
+    const ws = new WebSocket(WS_URL);
+    socketRef.current = ws;
 
-  ws.onmessage = (e) => {
-    const data = JSON.parse(e.data);
-    if (data.reply) {
-      setTyping(false);
-      setMessages((prev) => [...prev, { from: "bot", text: data.reply }]);
+    ws.onopen = () => {
+      reconnectAttemptsRef.current = 0;
+      setConnStatus("open");
+      // Flush anything the user typed while the server was still waking up
+      if (pendingRef.current.length) {
+        pendingRef.current.forEach((text) =>
+          ws.send(JSON.stringify({ message: text }))
+        );
+        pendingRef.current = [];
+      }
+    };
+
+    ws.onmessage = (e) => {
+      const data = JSON.parse(e.data);
+      if (data.reply) {
+        setTyping(false);
+        setMessages((prev) => [...prev, { from: "bot", text: data.reply }]);
+      }
+    };
+
+    ws.onerror = () => {
+      // onclose drives the retry logic
+    };
+
+    ws.onclose = () => {
+      socketRef.current = null;
+      if (manualCloseRef.current) return;
+
+      if (reconnectAttemptsRef.current < MAX_RECONNECT) {
+        reconnectAttemptsRef.current += 1;
+        setConnStatus("connecting");
+        reconnectTimerRef.current = setTimeout(connect, RECONNECT_DELAY);
+      } else {
+        setConnStatus("error");
+        setTyping(false);
+        setMessages((prev) => [
+          ...prev,
+          {
+            from: "bot",
+            text: "⚠️ Couldn't reach the assistant. Please try again in a moment."
+          }
+        ]);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!showChat) return;
+
+    manualCloseRef.current = false;
+    reconnectAttemptsRef.current = 0;
+    connect();
+
+    return () => {
+      manualCloseRef.current = true;
+      clearTimeout(reconnectTimerRef.current);
+      if (socketRef.current) {
+        socketRef.current.close();
+        socketRef.current = null;
+      }
+    };
+  }, [showChat, connect]);
+
+  /* Send message (queues while the backend is waking up) */
+  const sendMessage = () => {
+    if (!input.trim()) return;
+
+    const text = input.trim();
+    setMessages((prev) => [...prev, { from: "user", text }]);
+    setInput("");
+    setTyping(true);
+
+    const ws = socketRef.current;
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ message: text }));
+    } else {
+      // Backend likely cold-starting — queue the message and (re)connect
+      pendingRef.current.push(text);
+      if (connStatus === "error") {
+        reconnectAttemptsRef.current = 0;
+        connect();
+      }
     }
   };
-
-  ws.onerror = () => {
-    console.error("❌ WebSocket error");
-    setTyping(false);
-    setMessages((prev) => [
-      ...prev,
-      { from: "bot", text: "⚠️ Connection error. Try again." }
-    ]);
-  };
-
-  ws.onclose = () => {
-    console.warn("🔌 WebSocket closed");
-  };
-
-  return () => {
-    ws.close();
-    socketRef.current = null;
-  };
-}, [showChat]);
-
-
-  /* Send message */
-const sendMessage = () => {
-  if (!input.trim()) return;
-
-  if (!socketRef.current || socketRef.current.readyState !== WebSocket.OPEN) {
-    console.warn("WebSocket not ready");
-    return;
-  }
-
-  setMessages((prev) => [...prev, { from: "user", text: input }]);
-  setTyping(true);
-
-  socketRef.current.send(JSON.stringify({ message: input }));
-  setInput("");
-};
 
 
   return (
@@ -146,7 +193,22 @@ const sendMessage = () => {
               />
               <div className="leading-tight">
                 <p className="font-semibold text-sm">AI Assistant</p>
-                <p className="text-xs opacity-80">Anjaneyulu Ravi</p>
+                <p className="text-xs opacity-80 flex items-center gap-1">
+                  <span
+                    className={`inline-block w-2 h-2 rounded-full ${
+                      connStatus === "open"
+                        ? "bg-green-400"
+                        : connStatus === "error"
+                        ? "bg-red-400"
+                        : "bg-amber-300 animate-pulse"
+                    }`}
+                  />
+                  {connStatus === "open"
+                    ? "Online"
+                    : connStatus === "error"
+                    ? "Offline"
+                    : "Connecting…"}
+                </p>
               </div>
             </div>
             <X
